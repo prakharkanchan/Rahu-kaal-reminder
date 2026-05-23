@@ -1,0 +1,18 @@
+[Unit]
+Description=Rahu Kaal Reminder — Jhansi, UP, India
+After=network.target graphical-session.target
+Wants=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/Rahu-kaal-reminder/main.py daemon
+WorkingDirectory=%h/Rahu-kaal-reminder
+Restart=always
+RestartSec=30
+Environment=PYTHONUNBUFFERED=1
+# Make notifications reach the user's desktop session
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/%U/bus
+Environment=DISPLAY=:0
+
+[Install]
+WantedBy=default.target
